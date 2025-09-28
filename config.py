@@ -1,0 +1,1 @@
+# Configuration (DB URI, clés secrètes…)

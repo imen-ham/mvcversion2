@@ -1,0 +1,1 @@
+# CRUD pour les produits (admin)
