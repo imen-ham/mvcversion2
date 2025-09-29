@@ -1,1 +1,8 @@
 # Dépendances (Flask, SQLAlchemy…)
+
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+Flask-Login
+PyMySQL
+WTForms
