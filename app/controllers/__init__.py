@@ -5,7 +5,7 @@ from .auth_controller import auth_bp
 from .user_controller import user_bp
 from .product_controller import product_bp
 from .cart_controller import cart_bp
-
+from .home_controller import home_bp
 
 # On pourra les enregistrer dans app/__init__.py via:
 # app.register_blueprint(auth_bp)
