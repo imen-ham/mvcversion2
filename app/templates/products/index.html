@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Produits{% endblock %}
+{% block content %}
+  <h2>Liste des produits</h2>
+  {% if current_user.is_authenticated and current_user.is_admin %}
+    <a href="{{ url_for('product.create') }}" class="btn btn-primary mb-3">Ajouter un produit</a>
+  {% endif %}
+  {% if products %}
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Désignation</th>
+          <th>Prix HT</th>
+          <th>Stock</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+          <tr>
+            <td>{{ p.type_p }}</td>
+            <td>{{ p.designation_p }}</td>
+            <td>{{ p.prix_ht }}€</td>
+            <td>{{ p.stock_p }}</td>
+            <td>
+              {% if current_user.is_authenticated %}
+                {% if current_user.is_admin %}
+                  <a href="{{ url_for('product.edit', id_p=p.id_p) }}" class="btn btn-sm btn-warning">Modifier</a>
+                  <form method="post" action="{{ url_for('product.delete', id_p=p.id_p) }}" style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                  </form>
+                {% else %}
+                  <form method="post" action="{{ url_for('cart.add', product_id=p.id_p) }}" style="display:inline;">
+                    <input type="number" name="quantity" value="1" min="1" max="{{ p.stock_p }}" class="form-control d-inline" style="width: 80px;">
+                    <button type="submit" class="btn btn-sm btn-success">Ajouter au panier</button>
+                  </form>
+                {% endif %}
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Aucun produit disponible</p>
+  {% endif %}
+{% endblock %}
