@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Produits{% endblock %}
+{% block content %}
+  <h2>Liste des produits</h2>
+  {% if current_user.is_authenticated and current_user.is_admin %}
+    <a href="{{ url_for('product.create') }}">Ajouter un produit</a>
+  {% endif %}
+  <ul>
+    {% for p in products %}
+      <li>
+        <strong>{{ p.designation_p }}</strong> - {{ p.type_p }} - {{ p.prix_ht }}€
+        {% if current_user.is_authenticated and current_user.is_admin %}
+          <a href="{{ url_for('product.edit', id_p=p.id_p) }}">Edit</a>
+          <form method="post" action="{{ url_for('product.delete', id_p=p.id_p) }}" style="display:inline">
+            <button type="submit">Supprimer</button>
+          </form>
+        {% endif %}
+      </li>
+    {% else %}
+      <li>Aucun produit</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

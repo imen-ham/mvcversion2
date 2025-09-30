@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% block title %}Accueil{% endblock %}
 {% block content %}
-<h2>Bienvenue sur notre plateforme</h2>
+  <h1>Bienvenue</h1>
+  <p>Accéder aux produits: <a href="{{ url_for('product.index') }}">Produits</a></p>
 {% endblock %}
