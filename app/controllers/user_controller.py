@@ -1,7 +1,5 @@
 # CRUD pour les utilisateurs (réservé aux admins)
 from flask import Blueprint, render_template, redirect, url_for, flash, request, jsonify
-
-
 from flask_login import login_required, current_user
 from app.models.user import User
 from app.forms.user_form import UserForm
@@ -23,8 +21,18 @@ def index():
 def create():
     form = UserForm()
     if form.validate_on_submit():
-        u = User(username=form.username.data, email=form.email.data, role=form.role.data)
-        u.set_password(form.password.data)
+        u = User(
+            username=form.username.data,
+            first_name=form.first_name.data,
+            last_name=form.last_name.data,
+            email=form.email.data,
+            role=form.role.data
+        )
+        if form.password.data:
+            u.set_password(form.password.data)
+        else:
+            # Default password if not provided, but in practice, generate or require
+            u.set_password("default_password")  # Change in prod
         db.session.add(u)
         db.session.commit()
         flash("Utilisateur créé", "success")
@@ -39,6 +47,8 @@ def edit(user_id):
     form = UserForm(obj=u)
     if form.validate_on_submit():
         u.username = form.username.data
+        u.first_name = form.first_name.data
+        u.last_name = form.last_name.data
         u.email = form.email.data
         u.role = form.role.data
         if form.password.data:
@@ -64,4 +74,4 @@ def delete(user_id):
 @admin_required
 def api_list():
     users = User.query.all()
-    return jsonify([{"id": u.id, "username": u.username, "email": u.email, "role": u.role} for u in users])
+    return jsonify([{"id": u.id, "username": u.username, "first_name": u.first_name, "last_name": u.last_name, "email": u.email, "role": u.role} for u in users])
