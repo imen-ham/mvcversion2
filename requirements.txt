@@ -1,8 +1,10 @@
 # Dépendances (Flask, SQLAlchemy…)
 
-Flask
-Flask-SQLAlchemy
-Flask-Migrate
-Flask-Login
-PyMySQL
-WTForms
+Flask==2.3.3
+Flask-SQLAlchemy==3.0.4
+Flask-Migrate==4.0.4
+Flask-Login==0.7.0
+PyMySQL==1.1.0
+Flask-WTF==1.1.1
+WTForms==3.0.1
+Werkzeug==2.3.6
