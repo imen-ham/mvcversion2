@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>{% if product %}Modifier{% else %}Ajouter{% endif %} produit</h2>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <div>{{ form.type_p.label }}<br>{{ form.type_p() }}</div>
+    <div>{{ form.designation_p.label }}<br>{{ form.designation_p() }}</div>
+    <div>{{ form.prix_ht.label }}<br>{{ form.prix_ht() }}</div>
+    <div>{{ form.date_in.label }}<br>{{ form.date_in() }}</div>
+    <div>{{ form.stock_p.label }}<br>{{ form.stock_p() }}</div>
+    <div>{{ form.submit() }}</div>
+  </form>
+{% endblock %}
